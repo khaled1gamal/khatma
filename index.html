@@ -169,10 +169,10 @@
           return;
         }
 
-        const pagesPerDay = Math.ceil(totalPages / totalDays);
+        const pagesPerDay =  totalPages / totalDays;
         let outputHtml = `
             <div class="info-box">
-                ✅ خطتك هي قراءة <span class="highlight">${pagesPerDay}</span> صفحة يومياً.
+                ✅ خطتك هي قراءة <span class="highlight">${pagesPerDay.toFixed(1)}</span> صفحة يومياً.
             </div>
         `;
 
@@ -186,21 +186,21 @@
                 `;
           } else {
             const targetPage = Math.min(
-              Math.ceil(pagesPerDay * currentDay),
+              pagesPerDay * currentDay,
               totalPages,
             );
             outputHtml += `
                     <div class="warning-box">
                         📍 بحلول نهاية <b>اليوم ${currentDay}</b>:<br>
-                        يجب أن تكون قد وصلت إلى صفحة رقم <span class="highlight">${targetPage}</span> لتكون ماشياً مع الجدول.
+                        يجب أن تكون قد وصلت إلى صفحة رقم <span class="highlight">${targetPage.toFixed(1)}</span> لتكون ماشياً مع الجدول.
                     </div>
                     <div style="text-align:center; margin-top:10px; font-size: 0.85rem;">
-                        (تبقي لك <span class="gold">${totalPages - targetPage}</span> صفحة لختم المصحف)
+                        (تبقي لك <span class="gold">${(totalPages - targetPage).toFixed(1)}</span> صفحة لختم المصحف)
                     </div>
                 `;
           }
         }
-        
+
 
         resultDiv.style.display = "block";
         resultDiv.style.backgroundColor = "transparent";
