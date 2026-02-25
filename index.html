@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متابع ختم القرآن الكريم</title>
+    <style>
+      :root {
+        --primary-color: #2d5a27;
+        --secondary-color: #d4af37;
+        --bg-color: #f0f4f0;
+        --text-color: #333;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 450px;
+        border-top: 6px solid var(--primary-color);
+      }
+
+      h1 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+      }
+
+      .section {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #eee;
+      }
+
+      .input-group {
+        margin-bottom: 1rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        font-size: 0.9rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+        text-align: center;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      button {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        transition:
+          transform 0.2s,
+          background 0.3s;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background-color: #1e3d1a;
+        transform: translateY(-2px);
+      }
+
+      #result {
+        margin-top: 1.5rem;
+        padding: 15px;
+        border-radius: 8px;
+        display: none;
+        line-height: 1.6;
+      }
+
+      .info-box {
+        background-color: #e8f5e9;
+        border-right: 5px solid var(--primary-color);
+        color: #2e7d32;
+      }
+
+      .warning-box {
+        background-color: #fff3e0;
+        border-right: 5px solid #ef6c00;
+        color: #e65100;
+        margin-top: 10px;
+      }
+
+      .highlight {
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        text-decoration: underline;
+      }
+
+      .gold {
+        color: #b8860b;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📖 حاسبة ختم القرآن</h1>
+
+      <div class="section">
+        <div class="input-group">
+          <label>الهدف: كم يوماً تريد الختم؟</label>
+          <input type="number" id="totalDays" placeholder="مثلاً: 10" min="1" />
+        </div>
+
+        <div class="input-group">
+          <label>المتابعة: أنت في أي يوم الآن؟ (اختياري)</label>
+          <input type="number" id="currentDay" placeholder="مثلاً: 6" min="1" />
+        </div>
+
+        <button onclick="calculateProgress()">احسب لي النتيجة</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function calculateProgress() {
+        const totalPages = 604;
+        const totalDays = parseInt(document.getElementById("totalDays").value);
+        const currentDay = parseInt(
+          document.getElementById("currentDay").value,
+        );
+        const resultDiv = document.getElementById("result");
+
+        // التحقق من صحة المدخل الأساسي
+        if (isNaN(totalDays) || totalDays <= 0) {
+          resultDiv.style.display = "block";
+          resultDiv.style.backgroundColor = "#ffebee";
+          resultDiv.style.color = "#c62828";
+          resultDiv.innerHTML = "⚠️ يرجى إدخال إجمالي عدد الأيام بشكل صحيح.";
+          return;
+        }
+
+        const pagesPerDay = Math.ceil(totalPages / totalDays);
+        let outputHtml = `
+            <div class="info-box">
+                ✅ خطتك هي قراءة <span class="highlight">${pagesPerDay}</span> صفحة يومياً.
+            </div>
+        `;
+
+        // التحقق من مدخل اليوم الحالي وحساب التقدم
+        if (!isNaN(currentDay) && currentDay > 0) {
+          if (currentDay > totalDays) {
+            outputHtml += `
+                    <div class="warning-box">
+                        تنبيه: لقد تجاوزت عدد الأيام المحدد في خطتك!
+                    </div>
+                `;
+          } else {
+            const targetPage = Math.min(
+              Math.ceil(pagesPerDay * currentDay),
+              totalPages,
+            );
+            outputHtml += `
+                    <div class="warning-box">
+                        📍 بحلول نهاية <b>اليوم ${currentDay}</b>:<br>
+                        يجب أن تكون قد وصلت إلى صفحة رقم <span class="highlight">${targetPage}</span> لتكون ماشياً مع الجدول.
+                    </div>
+                    <div style="text-align:center; margin-top:10px; font-size: 0.85rem;">
+                        (تبقي لك <span class="gold">${totalPages - targetPage}</span> صفحة لختم المصحف)
+                    </div>
+                `;
+          }
+        }
+
+        resultDiv.style.display = "block";
+        resultDiv.style.backgroundColor = "transparent";
+        resultDiv.innerHTML = outputHtml;
+      }
+    </script>
+  </body>
+</html>
